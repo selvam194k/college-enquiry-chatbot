@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Apex Group of Colleges</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-wrapper register-wrapper">
+        <!-- Top Brand Bar -->
+        <header class="auth-header">
+            <a href="{{ url_for('index') }}" class="brand-link">
+                <div class="brand-badge">🎓</div>
+                <div class="brand-text">
+                    <h2>Apex Group of Colleges</h2>
+                    <span>Student Self-Service Portal</span>
+                </div>
+            </a>
+            <a href="{{ url_for('login', role='student') }}" class="back-link">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>Back to Sign In</span>
+            </a>
+        </header>
+
+        <!-- Register Card -->
+        <main class="auth-card">
+            <div class="auth-card-header">
+                <div class="header-icon-pill">📝</div>
+                <h1 class="auth-title">Create Student Account</h1>
+                <p class="auth-subtitle">Register to submit inquiries, get personalized AI answers, and track notices</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <span class="alert-icon">⚠️</span>
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('register') }}" method="POST" class="auth-form" id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" name="name" id="name" class="form-control" placeholder="e.g. Priya Sharma" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="priya@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="college_id" class="form-label">College / Institution *</label>
+                        <select name="college_id" id="college_id" class="form-control" required>
+                            {% for col in colleges_directory %}
+                                <option value="{{ col.id }}">{{ col.icon }} {{ col.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student_id_or_dept" class="form-label">Roll No / Program (e.g. B.Tech CSE)</label>
+                        <input type="text" name="student_id_or_dept" id="student_id_or_dept" class="form-control" placeholder="e.g. APEX2026-CS205 / B.Tech CSE">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Contact Phone</label>
+                        <input type="tel" name="phone" id="phone" class="form-control" placeholder="+91-9876543210">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password * (Min 6 chars)</label>
+                        <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" minlength="6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password" class="form-label">Confirm Password *</label>
+                        <input type="password" name="confirm_password" id="confirm_password" class="form-control" placeholder="••••••••" minlength="6" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Complete Registration</span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    Already have an account? <a href="{{ url_for('login', role='student') }}" class="auth-link">Sign In here</a>
+                </p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

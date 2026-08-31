@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - College Information & Enquiry Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-wrapper">
+        <!-- Top Brand Bar -->
+        <header class="auth-header">
+            <a href="{{ url_for('index') }}" class="brand-link">
+                <div class="brand-badge">🏛️</div>
+                <div class="brand-text">
+                    <h2>Apex Group of Colleges</h2>
+                    <span>AI Enquiry & Student Services</span>
+                </div>
+            </a>
+            <a href="{{ url_for('index') }}" class="back-link">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>Back to Chatbot</span>
+            </a>
+        </header>
+
+        <!-- Auth Card -->
+        <main class="auth-card">
+            <div class="auth-card-header">
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Select your account type to access your dedicated portal</p>
+            </div>
+
+            <!-- Role Selector Tabs -->
+            <div class="role-tabs">
+                <button type="button" class="role-tab {% if active_role == 'student' %}active{% endif %}" id="studentTabBtn" onclick="switchRole('student')">
+                    <span class="tab-icon">🎓</span>
+                    <span class="tab-title">Student Portal</span>
+                </button>
+                <button type="button" class="role-tab {% if active_role == 'college_admin' %}active{% endif %}" id="adminTabBtn" onclick="switchRole('college_admin')">
+                    <span class="tab-icon">🏛️</span>
+                    <span class="tab-title">College Admin / Staff</span>
+                </button>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <span class="alert-icon">
+                                    {% if category == 'success' %}✓{% elif category == 'danger' %}⚠️{% else %}ℹ️{% endif %}
+                                </span>
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Login Form -->
+            <form action="{{ url_for('login') }}" method="POST" class="auth-form" id="loginForm">
+                <input type="hidden" name="role" id="roleInput" value="{{ active_role or 'student' }}">
+
+                <div class="form-group">
+                    <label for="email" class="form-label" id="emailLabel">
+                        {% if active_role == 'college_admin' %}Official Staff Email{% else %}Student Email / ID{% endif %}
+                    </label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <input 
+                            type="email" 
+                            name="email" 
+                            id="email" 
+                            class="form-control" 
+                            placeholder="name@apex.edu" 
+                            value="{{ email or '' }}" 
+                            required 
+                            autocomplete="email"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input 
+                            type="password" 
+                            name="password" 
+                            id="password" 
+                            class="form-control" 
+                            placeholder="••••••••" 
+                            required 
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="pwd-toggle" onclick="togglePasswordVisibility('password')">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                    <span id="submitBtnText">
+                        {% if active_role == 'college_admin' %}Sign In to College Admin Portal{% else %}Sign In to Student Portal{% endif %}
+                    </span>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Quick Demo Credentials Box -->
+            <div class="demo-credentials-box">
+                <div class="demo-title">
+                    <span>⚡ Quick Demo Credentials (1-Click Fill)</span>
+                </div>
+                <div class="demo-buttons">
+                    <button type="button" class="demo-pill" onclick="fillCredentials('student@apex.edu', 'student123', 'student')">
+                        🎓 Student: <code>student@apex.edu</code>
+                    </button>
+                    <button type="button" class="demo-pill" onclick="fillCredentials('admin@apex.edu', 'admin123', 'college_admin')">
+                        🏛️ College Admin: <code>admin@apex.edu</code>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer links -->
+            <div class="auth-footer" id="authFooter">
+                <p id="registerPrompt">
+                    New Student? <a href="{{ url_for('register') }}" class="auth-link">Create Student Account</a>
+                </p>
+                <div class="auth-help">
+                    <span>Forgot password or need help? Contact <code>support@apex.edu</code></span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchRole(role) {
+            const roleInput = document.getElementById('roleInput');
+            const studentTab = document.getElementById('studentTabBtn');
+            const adminTab = document.getElementById('adminTabBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const emailLabel = document.getElementById('emailLabel');
+            const registerPrompt = document.getElementById('registerPrompt');
+
+            roleInput.value = role;
+
+            if (role === 'student') {
+                studentTab.classList.add('active');
+                adminTab.classList.remove('active');
+                submitBtnText.textContent = 'Sign In to Student Portal';
+                emailLabel.textContent = 'Student Email / ID';
+                registerPrompt.style.display = 'block';
+            } else {
+                adminTab.classList.add('active');
+                studentTab.classList.remove('active');
+                submitBtnText.textContent = 'Sign In to College Admin Portal';
+                emailLabel.textContent = 'Official Staff Email';
+                registerPrompt.style.display = 'none';
+            }
+        }
+
+        function fillCredentials(email, password, role) {
+            switchRole(role);
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = password;
+        }
+
+        function togglePasswordVisibility(id) {
+            const field = document.getElementById(id);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+</html>

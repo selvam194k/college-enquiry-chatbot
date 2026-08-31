@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Enquiry Chatbot - AI Information Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Application Navigation Bar -->
+        <nav class="top-nav-bar">
+            <div class="nav-brand-area">
+                <span class="nav-brand-logo">🏛️</span>
+                <div class="nav-brand-titles">
+                    <span class="nav-main-title">Apex Educational Group</span>
+                    <span class="nav-sub-title">AI Helpdesk & Portals</span>
+                </div>
+            </div>
+
+            <div class="nav-links-area">
+                {% if current_user %}
+                    {% if current_user.role == 'student' %}
+                        <a href="{{ url_for('student_dashboard') }}" class="portal-nav-btn student-portal-btn">
+                            <span>🎓 Student Dashboard</span>
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('college_dashboard') }}" class="portal-nav-btn admin-portal-btn">
+                            <span>🏛️ Admin Dashboard</span>
+                        </a>
+                    {% endif %}
+                    <div class="nav-user-badge">
+                        <span class="nav-user-name">{{ current_user.name }}</span>
+                    </div>
+                    <a href="{{ url_for('logout') }}" class="nav-logout-btn" title="Sign Out">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login', role='student') }}" class="portal-nav-btn student-portal-btn">
+                        <span>🎓 Student Login</span>
+                    </a>
+                    <a href="{{ url_for('login', role='college_admin') }}" class="portal-nav-btn admin-portal-btn">
+                        <span>🏛️ College Admin Login</span>
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container" style="margin-bottom: 12px;">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <span class="alert-icon">ℹ️</span>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Chatbot Main Window -->
+        <main class="chat-card">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <div class="avatar-badge">
+                        <svg class="bot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            <rect x="5" y="5" width="14" height="14" rx="3" stroke-width="2"/>
+                            <circle cx="9" cy="11" r="1.2" fill="currentColor"/>
+                            <circle cx="15" cy="11" r="1.2" fill="currentColor"/>
+                            <path d="M9 15h6" stroke-linecap="round"/>
+                        </svg>
+                        <span class="status-dot"></span>
+                    </div>
+                    <div class="header-info">
+                        <h1 class="chat-title">College Enquiry Assistant</h1>
+                        <p class="chat-subtitle">Ask me anything about courses, fees, admission and college facilities.</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="college-select-wrapper">
+                        <select id="collegeSelect" class="college-select" title="Select College / Institution">
+                            <option value="all" selected>🌐 All Colleges (Group View)</option>
+                            <option value="aiet">🏛️ Apex Engineering (AIET)</option>
+                            <option value="zcmt">💼 Zenith Management & IT (ZCMT)</option>
+                            <option value="piphs">💊 Pioneer Pharmacy & Health (PIPHS)</option>
+                            <option value="hcacs">📚 Horizon Arts & Science (HCACS)</option>
+                            <option value="agla">⚖️ Apex Law Academy (AGLA)</option>
+                        </select>
+                    </div>
+                    <button id="clearChatBtn" class="action-btn" title="Clear Chat History">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                        <span>Clear</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Suggested Topics Toolbar -->
+            <div class="suggestions-container">
+                <div class="suggestions-header">
+                    <span class="suggestions-label">💡 Quick Inquiries:</span>
+                </div>
+                <div class="suggestions-grid" id="suggestionsContainer">
+                    <button class="chip chip-highlight" data-query="List all colleges">🏛️ Colleges List</button>
+                    <button class="chip" data-query="What courses are offered?">🎓 Courses</button>
+                    <button class="chip" data-query="What is the fee structure for B.Tech?">💰 Fees</button>
+                    <button class="chip" data-query="What is the admission procedure?">📝 Admission</button>
+                    <button class="chip" data-query="What are the hostel facilities?">🏢 Hostel</button>
+                    <button class="chip" data-query="How are the college placements?">💼 Placement</button>
+                    <button class="chip" data-query="What is the college timing?">⏰ College Timings</button>
+                    <button class="chip" data-query="Does the college provide bus transport?">🚌 Transport</button>
+                    <button class="chip" data-query="What scholarships are available?">🏆 Scholarships</button>
+                    <button class="chip" data-query="What is the contact information?">📞 Contact</button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Log -->
+            <section class="chat-body" id="chatBody">
+                <!-- Welcome Message from Bot -->
+                <div class="message-wrapper bot-message-wrapper">
+                    <div class="bot-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble bot-bubble">
+                            <p>👋 <strong>Welcome to Apex Institute's AI Enquiry Assistant!</strong></p>
+                            <p>I can instantly help you with admissions, course details, fee structures, hostel rules, placement records, and campus facilities.</p>
+                            <p class="bubble-prompt">Click any quick topic above or type your question below!</p>
+                        </div>
+                        <div class="message-meta">
+                            <span class="category-tag">System</span>
+                            <span class="message-time" id="initialTime">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator (Typing Dots) -->
+            <div class="typing-indicator-wrapper" id="typingIndicator">
+                <div class="bot-avatar">🤖</div>
+                <div class="typing-bubble">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- Input Footer -->
+            <footer class="chat-footer">
+                <form id="chatForm" class="input-form">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="userInput" 
+                            class="chat-input" 
+                            placeholder="Type your question here (e.g. What is the BCA fee?)..." 
+                            autocomplete="off" 
+                            required
+                        >
+                        <button type="button" id="clearInputBtn" class="clear-input-btn" title="Clear input" style="display: none;">&times;</button>
+                    </div>
+                    <button type="submit" id="sendBtn" class="send-btn" title="Send Message">
+                        <span>Send</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+                <div class="footer-caption">
+                    <span>Powered by TF-IDF & Cosine Similarity NLP Model • Local AI Engine</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

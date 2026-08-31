@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Run Flask Chatbot",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/app.py",
+            "console": "integratedTerminal",
+            "jinja": true
+        },
+        {
+            "type": "editor-browser",
+            "request": "launch",
+            "name": "Open Chatbot in Browser",
+            "url": "http://127.0.0.1:5000"
+        }
+    ]
+}

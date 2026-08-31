@@ -1,0 +1,944 @@
+[
+  {
+    "id": 1,
+    "category": "College",
+    "question": "What is the name of the college?",
+    "answer": "The college is Apex Institute of Engineering & Technology (Demo College), an autonomous institution affiliated with State Technological University and accredited by NAAC with an 'A+' Grade."
+  },
+  {
+    "id": 2,
+    "category": "College",
+    "question": "Where is the college located?",
+    "answer": "Apex Institute is located at Knowledge City Campus, Tech Zone IV, Sector 62, Metro City - 600100. It is well connected by metro, buses, and rail."
+  },
+  {
+    "id": 3,
+    "category": "College",
+    "question": "What are the college working hours and timings?",
+    "answer": "The college operates Monday through Friday from 8:30 AM to 4:30 PM. Administrative offices are open until 5:00 PM on working days. Saturdays are reserved for club activities, special workshops, and remedial classes."
+  },
+  {
+    "id": 4,
+    "category": "College",
+    "question": "What are the college timings?",
+    "answer": "Regular classes run from 8:30 AM to 4:30 PM, Monday to Friday. The campus remains accessible for library and lab work until 8:00 PM on weekdays."
+  },
+  {
+    "id": 5,
+    "category": "College",
+    "question": "When does the college open and close?",
+    "answer": "The main campus gates open at 7:00 AM and close at 9:00 PM for day scholars. Regular academic sessions take place between 8:30 AM and 4:30 PM."
+  },
+  {
+    "id": 6,
+    "category": "College",
+    "question": "Is the college accredited and recognized?",
+    "answer": "Yes, our institution is approved by AICTE (All India Council for Technical Education), accredited by NBA for all major engineering disciplines, and holds an 'A+' accreditation from NAAC."
+  },
+  {
+    "id": 7,
+    "category": "College",
+    "question": "What is the NIRF ranking of the college?",
+    "answer": "Apex Institute is consistently ranked among the Top 50 Engineering Institutions in the National Institutional Ranking Framework (NIRF) band 51-100."
+  },
+  {
+    "id": 8,
+    "category": "College",
+    "question": "When was the college established?",
+    "answer": "Apex Institute of Engineering & Technology was established in the year 2001 with a mission to deliver quality technical and management education."
+  },
+  {
+    "id": 9,
+    "category": "College",
+    "question": "What is the vision and mission of the college?",
+    "answer": "Our vision is to be a premier global institution fostering innovative technical education, multidisciplinary research, and ethical leadership for sustainable societal development."
+  },
+  {
+    "id": 10,
+    "category": "Courses",
+    "question": "What courses are offered?",
+    "answer": "We offer Undergraduate (B.Tech in CSE, AI & DS, ECE, EEE, Mechanical, Civil; BCA, BBA, B.Sc Computer Science), Postgraduate (M.Tech, MCA, MBA, M.Sc Data Science), and Ph.D. programs in engineering and management disciplines."
+  },
+  {
+    "id": 11,
+    "category": "Courses",
+    "question": "Which courses are available in this college?",
+    "answer": "Undergraduate programs include B.Tech (CSE, AI & Machine Learning, Cyber Security, ECE, Mechanical, Civil), BCA, BBA, and B.Com. Postgraduate courses include MBA, MCA, and M.Tech in specialized streams."
+  },
+  {
+    "id": 12,
+    "category": "Courses",
+    "question": "What programs does the college offer?",
+    "answer": "Our academic offerings include B.Tech (4 years), BCA (3 years), BBA (3 years), M.Tech (2 years), MCA (2 years), MBA (2 years), and Doctoral (Ph.D.) research programs."
+  },
+  {
+    "id": 13,
+    "category": "Courses",
+    "question": "Which degree programs are available?",
+    "answer": "We provide Bachelor of Technology (B.Tech), Bachelor of Computer Applications (BCA), Bachelor of Business Administration (BBA), Master of Technology (M.Tech), Master of Computer Applications (MCA), and Master of Business Administration (MBA)."
+  },
+  {
+    "id": 14,
+    "category": "Courses",
+    "question": "What B.Tech specializations are available?",
+    "answer": "B.Tech specializations include: Computer Science & Engineering, Artificial Intelligence & Data Science, Cybersecurity & Cloud Computing, Electronics & Communication (VLSI/IoT), Robotics & Automation, Mechanical, and Civil Engineering."
+  },
+  {
+    "id": 15,
+    "category": "Courses",
+    "question": "Is BCA course offered here?",
+    "answer": "Yes, we offer a 3-year full-time Bachelor of Computer Applications (BCA) program with electives in Web Development, Cloud Technologies, Python Programming, and Mobile App Development."
+  },
+  {
+    "id": 16,
+    "category": "Courses",
+    "question": "Is MBA program available?",
+    "answer": "Yes, our 2-year full-time MBA program offers dual specializations in Finance, Marketing, Human Resource Management, Business Analytics, and Operations & Supply Chain Management."
+  },
+  {
+    "id": 17,
+    "category": "Courses",
+    "question": "Is MCA course offered?",
+    "answer": "Yes, we offer a 2-year Master of Computer Applications (MCA) program focusing on full-stack software development, cloud computing, machine learning, and enterprise system design."
+  },
+  {
+    "id": 18,
+    "category": "Courses",
+    "question": "Does the college offer Ph.D. or doctoral programs?",
+    "answer": "Yes, Ph.D. programs are available in full-time and part-time modes across Computer Science, Electronics, Mechanical Engineering, Management Studies, and Applied Sciences."
+  },
+  {
+    "id": 19,
+    "category": "Courses",
+    "question": "What is the duration of B.Tech course?",
+    "answer": "The B.Tech program is 4 years (8 semesters). Lateral entry students directly join the 2nd year (3rd semester), completing it in 3 years."
+  },
+  {
+    "id": 20,
+    "category": "Admission",
+    "question": "What is the admission procedure?",
+    "answer": "Admissions are conducted through both government counseling quotas (e.g., State CET/JEE Main for B.Tech) and institutional merit quota. Applications can be submitted online via the college portal or in person at the admissions desk."
+  },
+  {
+    "id": 21,
+    "category": "Admission",
+    "question": "How can I apply for admission?",
+    "answer": "To apply, visit the official college admissions portal at https://apex-college.edu/admissions, fill out the application form, upload mandatory academic transcripts, and pay the application registration fee."
+  },
+  {
+    "id": 22,
+    "category": "Admission",
+    "question": "What are the eligibility criteria for B.Tech admission?",
+    "answer": "Candidates must have passed 10+2 (Higher Secondary) with Physics, Mathematics, and Chemistry/Computer Science with a minimum of 50% aggregate marks (45% for reserved categories) and a valid entrance test score (JEE Main or State CET)."
+  },
+  {
+    "id": 23,
+    "category": "Admission",
+    "question": "What are the eligibility requirements for BCA?",
+    "answer": "Applicants must have completed 10+2 in any stream (Science, Commerce, or Arts) with Mathematics, Computer Science, or Information Practices as a subject with at least 45% aggregate marks."
+  },
+  {
+    "id": 24,
+    "category": "Admission",
+    "question": "What are the eligibility requirements for MBA?",
+    "answer": "A bachelor's degree in any discipline with at least 50% aggregate marks (45% for SC/ST) plus a valid score in CAT, MAT, XAT, CMAT, or State MBA Entrance Test."
+  },
+  {
+    "id": 25,
+    "category": "Admission",
+    "question": "What entrance exams are accepted for admission?",
+    "answer": "For B.Tech: JEE Main, State CET, and Institute Entrance Test. For M.Tech: GATE or State PGCET. For MBA: CAT, MAT, CMAT, XAT. For MCA: NIMCET or State MCA CET."
+  },
+  {
+    "id": 26,
+    "category": "Admission",
+    "question": "What documents are required during admission?",
+    "answer": "Required documents: 10th & 12th Marksheets, Transfer Certificate (TC), Migration Certificate, Entrance Exam Scorecard, Category/Caste Certificate (if applicable), 6 Passport-size photos, and Government Photo ID (Aadhaar Card)."
+  },
+  {
+    "id": 27,
+    "category": "Admission",
+    "question": "Is lateral entry admission available for Diploma students?",
+    "answer": "Yes, Polytechnic Diploma holders and B.Sc graduates can obtain direct lateral entry into the 2nd year (3rd semester) of B.Tech through lateral entrance counseling and merit."
+  },
+  {
+    "id": 28,
+    "category": "Admission",
+    "question": "When do admissions start and what is the last date to apply?",
+    "answer": "Admissions for the upcoming academic year generally commence in May and conclude by August 15th. Check the official portal for specific batch intake deadlines."
+  },
+  {
+    "id": 29,
+    "category": "Admission",
+    "question": "Can international or NRI students apply?",
+    "answer": "Yes, 15% supernumerary seats are allocated for NRI, PIO, and International students with equivalent qualifying examinations recognized by the Association of Indian Universities (AIU)."
+  },
+  {
+    "id": 30,
+    "category": "Fees",
+    "question": "What is the fee structure for B.Tech?",
+    "answer": "The annual tuition fee for B.Tech is approximately Rs. 85,000 to Rs. 1,10,000 per year depending on the branch. Exam fees and caution deposits are extra."
+  },
+  {
+    "id": 31,
+    "category": "Fees",
+    "question": "What is the BCA fee?",
+    "answer": "The annual tuition fee for BCA is approximately Rs. 55,000 to Rs. 65,000 per academic year, payable in two semester installments."
+  },
+  {
+    "id": 32,
+    "category": "Fees",
+    "question": "How much is the MBA course fee?",
+    "answer": "The total tuition fee for the 2-year MBA program is approximately Rs. 1,20,000 per year (Rs. 2,40,000 total), which includes industrial visits, book bank, and leadership training."
+  },
+  {
+    "id": 33,
+    "category": "Fees",
+    "question": "What is the MCA fee structure?",
+    "answer": "The MCA course tuition fee is approximately Rs. 70,000 per year, covering laboratory, internet, and curriculum instruction expenses."
+  },
+  {
+    "id": 34,
+    "category": "Fees",
+    "question": "Can I pay the college fees in installments?",
+    "answer": "Yes, the college allows students to pay academic fees in two equal semester installments upon approval from the finance department."
+  },
+  {
+    "id": 35,
+    "category": "Fees",
+    "question": "What payment methods are accepted for college fees?",
+    "answer": "Fees can be paid online via Net Banking, UPI, Credit/Debit cards through the ERP student portal, or via Demand Draft (DD) in favor of the college account."
+  },
+  {
+    "id": 36,
+    "category": "Fees",
+    "question": "What is the fee refund policy?",
+    "answer": "Fee refund requests follow UGC/AICTE statutory guidelines: 100% refund (minus nominal processing fee) if cancelled before the formal commencement of classes, with phased percentages applicable thereafter."
+  },
+  {
+    "id": 37,
+    "category": "Fees",
+    "question": "Is there any caution deposit or one-time admission fee?",
+    "answer": "A one-time refundable caution deposit of Rs. 5,000 is collected at the time of initial admission, which is returned upon graduation and clearance."
+  },
+  {
+    "id": 38,
+    "category": "Fees",
+    "question": "What are the examination fees?",
+    "answer": "Semester examination fees are approximately Rs. 1,500 to Rs. 2,000 per semester depending on the number of registered theory and practical papers."
+  },
+  {
+    "id": 39,
+    "category": "Departments",
+    "question": "What academic departments exist in the college?",
+    "answer": "The college houses 7 main departments: Computer Science & Engineering, Information Technology, Electronics & Communication Engineering, Mechanical Engineering, Civil Engineering, Management Studies, and Science & Humanities."
+  },
+  {
+    "id": 40,
+    "category": "Departments",
+    "question": "Tell me about the Computer Science Department.",
+    "answer": "The Department of Computer Science & Engineering is equipped with 8 high-performance computing labs, specialized AI/Cloud Centers of Excellence, and strong industry linkages with Microsoft, AWS, and IBM."
+  },
+  {
+    "id": 41,
+    "category": "Departments",
+    "question": "Tell me about the Electronics and Communication Department.",
+    "answer": "The ECE Department features cutting-edge labs in VLSI Design, Embedded Systems, Signal Processing, IoT Systems, and Microwave Communications."
+  },
+  {
+    "id": 42,
+    "category": "Departments",
+    "question": "Tell me about the Mechanical Engineering Department.",
+    "answer": "The Mechanical Department features advanced CAD/CAM labs, CNC machines, 3D printing rapid prototyping centers, Thermal Engineering labs, and an active Formula Student racing team."
+  },
+  {
+    "id": 43,
+    "category": "Departments",
+    "question": "Tell me about the Management Studies Department.",
+    "answer": "The Department of Management Studies offers MBA and BBA programs with Harvard business case study methodologies, Bloomberg terminals, live trading simulations, and corporate mentorship."
+  },
+  {
+    "id": 44,
+    "category": "Faculty",
+    "question": "What are the qualifications of the faculty members?",
+    "answer": "Over 70% of our faculty hold Ph.D. degrees from premier institutions including IITs, NITs, and reputed central universities, with extensive academic and industrial research credentials."
+  },
+  {
+    "id": 45,
+    "category": "Faculty",
+    "question": "What is the student to faculty ratio?",
+    "answer": "The college maintains a healthy student-to-faculty ratio of 15:1 to ensure personalized attention, regular mentoring, and interactive classroom learning."
+  },
+  {
+    "id": 46,
+    "category": "Faculty",
+    "question": "How can I meet or contact a professor or HOD?",
+    "answer": "Faculty members are available during designated office hours (typically 3:30 PM to 4:30 PM). Students and parents can also book appointments via the college ERP or departmental emails."
+  },
+  {
+    "id": 47,
+    "category": "Faculty",
+    "question": "Do faculty members provide research guidance to students?",
+    "answer": "Yes, faculty actively mentor undergraduate and postgraduate students in funded research projects, patent filings, and conference publications in IEEE and Springer journals."
+  },
+  {
+    "id": 48,
+    "category": "Library",
+    "question": "What are the library timings?",
+    "answer": "The central library is open from 8:00 AM to 8:00 PM on all working days, and from 9:00 AM to 2:00 PM on Saturdays. During semester examinations, the reading hall remains open until 10:00 PM."
+  },
+  {
+    "id": 49,
+    "category": "Library",
+    "question": "What facilities are available in the college library?",
+    "answer": "The Central Library has over 60,000 print volumes, 150+ print journals, an automated RFID issue system, 60 digital library computers, high-speed Wi-Fi, discussion rooms, and photocopy facilities."
+  },
+  {
+    "id": 50,
+    "category": "Library",
+    "question": "Does the college provide e-books and online journal access?",
+    "answer": "Yes, students have 24/7 remote access to digital resources including IEEE Xplore, ScienceDirect, SpringerLink, DELNET, NPTEL video lectures, and NDLI (National Digital Library)."
+  },
+  {
+    "id": 51,
+    "category": "Library",
+    "question": "How many books can a student borrow and for how long?",
+    "answer": "Undergraduate students can borrow up to 4 books for a duration of 14 days, while postgraduate students can borrow 6 books for 21 days with an online renewal option."
+  },
+  {
+    "id": 52,
+    "category": "Library",
+    "question": "What is the overdue fine for late library book return?",
+    "answer": "A nominal overdue fine of Rs. 2 per book per day is charged after the due date to ensure fair circulation among all students."
+  },
+  {
+    "id": 53,
+    "category": "Hostel",
+    "question": "What are the hostel facilities?",
+    "answer": "The campus offers separate boys' and girls' hostels with 24/7 security, Wi-Fi connectivity, power backup, study rooms, gym, indoor sports room, laundry facilities, RO drinking water, and on-call medical care."
+  },
+  {
+    "id": 54,
+    "category": "Hostel",
+    "question": "What is the hostel fee structure?",
+    "answer": "Hostel fees range from Rs. 65,000 to Rs. 85,000 per year depending on room occupancy (2-seater, 3-seater, AC or Non-AC), including food/mess charges."
+  },
+  {
+    "id": 55,
+    "category": "Hostel",
+    "question": "Are single rooms or AC rooms available in the hostel?",
+    "answer": "Yes, 2-sharing AC rooms and limited single AC rooms are available for senior and postgraduate students on a first-come, first-served basis."
+  },
+  {
+    "id": 56,
+    "category": "Hostel",
+    "question": "What kind of food is served in the hostel mess?",
+    "answer": "The mess serves hygienic vegetarian and non-vegetarian meals prepared by certified caterers with rotating weekly menus. Special diet requests are accommodated during exams and festivals."
+  },
+  {
+    "id": 57,
+    "category": "Hostel",
+    "question": "What are the hostel curfew timings and rules?",
+    "answer": "Hostel entry curfew is 8:30 PM on weekdays and 9:00 PM on weekends. Night outs or leaves require digital parent approval through the warden ERP portal."
+  },
+  {
+    "id": 58,
+    "category": "Hostel",
+    "question": "Is Wi-Fi available in the hostel rooms?",
+    "answer": "Yes, high-speed campus Wi-Fi with 100 Mbps bandwidth is available across all hostel blocks 24 hours a day."
+  },
+  {
+    "id": 59,
+    "category": "Transport",
+    "question": "Does the college provide bus and transport facilities?",
+    "answer": "Yes, the college operates a fleet of 35+ air-conditioned and non-AC buses covering all prime routes across the city and neighboring suburbs."
+  },
+  {
+    "id": 60,
+    "category": "Transport",
+    "question": "What is the annual college bus fee?",
+    "answer": "Bus fees range from Rs. 18,000 to Rs. 28,000 per year depending on the student pickup point distance from the campus."
+  },
+  {
+    "id": 61,
+    "category": "Transport",
+    "question": "How can I apply for a bus pass?",
+    "answer": "Students can apply for transport facility during admission or at the start of the academic semester through the Transport Office and receive an RFID bus pass."
+  },
+  {
+    "id": 62,
+    "category": "Transport",
+    "question": "Is parking space available for students with two-wheelers or cars?",
+    "answer": "Yes, designated monitored parking areas are available for student two-wheelers and four-wheelers inside the campus gate with mandatory helmet and registration rules."
+  },
+  {
+    "id": 63,
+    "category": "Transport",
+    "question": "What is the nearest metro station or bus stop to the college?",
+    "answer": "The nearest metro station is 'Tech City Central Metro Station' (1.5 km away), where dedicated college feeder shuttle vans run every 15 minutes in the morning and evening."
+  },
+  {
+    "id": 64,
+    "category": "Placement",
+    "question": "How are the college placements and what is the placement record?",
+    "answer": "Our institution has a 92% placement track record. The Training & Placement Cell organizes regular mock interviews, coding bootcamps, and soft skill training with 150+ visiting recruiters."
+  },
+  {
+    "id": 65,
+    "category": "Placement",
+    "question": "What is the average salary package offered in placements?",
+    "answer": "The overall average salary package is Rs. 6.5 LPA (Lakhs Per Annum), while the average package for Computer Science and IT branches is approximately Rs. 8.2 LPA."
+  },
+  {
+    "id": 66,
+    "category": "Placement",
+    "question": "What was the highest package offered in campus placements?",
+    "answer": "The highest international package offered was Rs. 44 LPA, and the highest domestic salary package was Rs. 28 LPA by top product firms."
+  },
+  {
+    "id": 67,
+    "category": "Placement",
+    "question": "Which companies visit the college for campus recruitment?",
+    "answer": "Top recruiters include TCS, Infosys, Wipro, Cognizant, Accenture, Amazon, Microsoft, Capgemini, L&T Infotech, Oracle, Cisco, Bosch, and Deloitte."
+  },
+  {
+    "id": 68,
+    "category": "Placement",
+    "question": "Does the college offer internship support?",
+    "answer": "Yes, mandatory summer and semester-long industrial internships are facilitated by the placement cell starting from the 6th semester, with over 60% students securing pre-placement offers (PPOs)."
+  },
+  {
+    "id": 69,
+    "category": "Placement",
+    "question": "When do campus placements start for final year students?",
+    "answer": "Campus placement drives start at the beginning of the 7th semester (July/August) and continue through the 8th semester until May."
+  },
+  {
+    "id": 70,
+    "category": "Examination",
+    "question": "How are semester examinations conducted and graded?",
+    "answer": "The college follows a 10-point Cumulative Grade Point Average (CGPA) system. Evaluation consists of 40% Continuous Internal Assessment (CIA) and 60% End Semester Examinations (ESE)."
+  },
+  {
+    "id": 71,
+    "category": "Examination",
+    "question": "What are the minimum passing marks in exams?",
+    "answer": "Students must secure at least 40% in internal assessments, 40% in the semester end examination, and 45% aggregate in each course to be declared passed."
+  },
+  {
+    "id": 72,
+    "category": "Examination",
+    "question": "What is the minimum attendance required to write exams?",
+    "answer": "A minimum of 75% attendance in each subject is compulsory to be eligible for the end semester examinations. Medical condonation up to 10% is permitted upon valid documentation."
+  },
+  {
+    "id": 73,
+    "category": "Examination",
+    "question": "What is the procedure for exam revaluation or paper rechecking?",
+    "answer": "Students can apply for photocopy of answer scripts and revaluation within 10 days of results declaration through the Examination Branch ERP by paying the prescribed revaluation fee."
+  },
+  {
+    "id": 74,
+    "category": "Examination",
+    "question": "When can a student clear backlogs or arrear exams?",
+    "answer": "Backlog supplementary examinations are held alongside regular odd and even semester examinations twice a year."
+  },
+  {
+    "id": 75,
+    "category": "Examination",
+    "question": "How can I download my exam hall ticket?",
+    "answer": "Exam hall tickets can be downloaded from the Student ERP portal one week prior to the commencement of semester examinations after obtaining fee and attendance clearance."
+  },
+  {
+    "id": 76,
+    "category": "Scholarships",
+    "question": "What scholarships are available for students?",
+    "answer": "Scholarships available include: Merit Scholarships for top board rankers (up to 100% tuition waiver), Sports quota scholarships, SC/ST/OBC government welfare scholarships, and Need-based institutional fee assistance."
+  },
+  {
+    "id": 77,
+    "category": "Scholarships",
+    "question": "Is there any scholarship for entrance exam rank holders?",
+    "answer": "Yes, students with JEE Main rank under 25,000 or State CET rank under 1,000 receive a 75% to 100% tuition fee waiver for all four years of B.Tech study."
+  },
+  {
+    "id": 78,
+    "category": "Scholarships",
+    "question": "Does the college help with government scholarship schemes like NSP?",
+    "answer": "Yes, our dedicated Scholarship Cell assists students with National Scholarship Portal (NSP), State Post-Matric schemes, Pragati scholarship for girls, and single girl child benefits."
+  },
+  {
+    "id": 79,
+    "category": "Scholarships",
+    "question": "Are there fee concessions for sports achievers?",
+    "answer": "Yes, candidates who have represented state or national levels in recognized sports tournaments are eligible for 25% to 50% tuition fee discounts under the Sports Quota scheme."
+  },
+  {
+    "id": 80,
+    "category": "Scholarships",
+    "question": "Can I get an education loan through the college?",
+    "answer": "The college provides official bonafide certificates and fee estimation letters to support bank education loan applications, and has on-campus tie-ups with SBI, HDFC, and Canara Bank."
+  },
+  {
+    "id": 81,
+    "category": "Facilities",
+    "question": "What campus facilities and infrastructure are available?",
+    "answer": "The campus is equipped with smart classrooms, advanced research labs, high-speed Wi-Fi, air-conditioned auditorium, multi-cuisine cafeteria, indoor & outdoor sports complex, ATM, and medical dispensary."
+  },
+  {
+    "id": 82,
+    "category": "Facilities",
+    "question": "Is Wi-Fi available across the campus for students?",
+    "answer": "Yes, free campus-wide high-speed Wi-Fi (1 Gbps optical fiber backbone) is accessible to all enrolled students and faculty members with registered login credentials."
+  },
+  {
+    "id": 83,
+    "category": "Facilities",
+    "question": "What sports facilities are provided?",
+    "answer": "Our sports complex features cricket ground, football turf, basketball court with floodlights, volleyball courts, badminton arena, table tennis, and a fitness gymnasium with certified trainers."
+  },
+  {
+    "id": 84,
+    "category": "Facilities",
+    "question": "Tell me about the college canteen and cafeteria.",
+    "answer": "The central cafeteria offers healthy, hygienic breakfast, lunch, fresh juice, and snacks from 8:00 AM to 6:00 PM at subsidized student-friendly prices."
+  },
+  {
+    "id": 85,
+    "category": "Facilities",
+    "question": "Is medical help and first aid available on campus?",
+    "answer": "Yes, a 24/7 health center with a resident doctor, nurse, first-aid equipment, and an ambulance is available on campus for student emergencies."
+  },
+  {
+    "id": 86,
+    "category": "Facilities",
+    "question": "Are there banking and ATM facilities on campus?",
+    "answer": "Yes, a 24-hour State Bank of India (SBI) ATM and a student extension service counter are located right beside the administrative building."
+  },
+  {
+    "id": 87,
+    "category": "Clubs",
+    "question": "What student clubs and extracurricular activities exist?",
+    "answer": "We have 18+ active student clubs including: Coding Club, Robotics & AI Club, IoT Innovations Club, Literary & Debate Society, Music & Dance Club, Drama Troupe, Photography Club, and Rotaract Club."
+  },
+  {
+    "id": 88,
+    "category": "Clubs",
+    "question": "Tell me about the Coding Club and Hackathons.",
+    "answer": "The Developer Student Club (DSC) and Coding Club organize weekly coding contests, open source workshops, and host the annual 36-hour National Hackathon 'ApexHack'."
+  },
+  {
+    "id": 89,
+    "category": "Clubs",
+    "question": "Are NSS and NCC units available in the college?",
+    "answer": "Yes, we have active National Cadet Corps (NCC Army Wing) and National Service Scheme (NSS) units that organize blood donation camps, village adoptions, and tree plantation drives."
+  },
+  {
+    "id": 90,
+    "category": "Clubs",
+    "question": "What are the major annual cultural and technical fests?",
+    "answer": "The college hosts 'ApexTech' (National Technical Symposium in February) and 'Euphoria' (Annual Cultural & Musical Fest in April) featuring celebrity performances and inter-college competitions."
+  },
+  {
+    "id": 91,
+    "category": "Clubs",
+    "question": "How can a student join a club?",
+    "answer": "Club registrations open during the Annual Club Orientation Expo in August. Students can sign up online via the student council portal for up to two technical and one cultural club."
+  },
+  {
+    "id": 92,
+    "category": "Contact",
+    "question": "What is the contact information of the college?",
+    "answer": "You can reach Apex Institute via:\nPhone: +91-1234567890 / +91-9876543210\nEmail: admissions@apex-college.edu\nOfficial Website: https://apex-college.edu\nAddress: Sector 62, Metro City - 600100."
+  },
+  {
+    "id": 93,
+    "category": "Contact",
+    "question": "What is the admission helpline phone number and email?",
+    "answer": "Admissions Helpline: +91-1234567890 (Toll Free: 1800-123-4567), Email: admissions@apex-college.edu. Office hours: 9:00 AM to 5:00 PM (Monday - Saturday)."
+  },
+  {
+    "id": 94,
+    "category": "Contact",
+    "question": "What is the Principal or Dean office email?",
+    "answer": "Principal's Office: principal@apex-college.edu, Dean of Academics: dean.academics@apex-college.edu, Dean of Student Affairs: dean.student@apex-college.edu."
+  },
+  {
+    "id": 95,
+    "category": "Contact",
+    "question": "What is the address of the college campus?",
+    "answer": "Apex Institute of Engineering & Technology, Campus Road, Knowledge City, Sector 62, Metro City, State - 600100, India."
+  },
+  {
+    "id": 96,
+    "category": "Contact",
+    "question": "What is the official college website URL?",
+    "answer": "The official website is https://apex-college.edu, where you can find ERP access, notices, syllabus, and online admissions."
+  },
+  {
+    "id": 97,
+    "category": "General",
+    "question": "Hi",
+    "answer": "Hello! Welcome to the College Enquiry Assistant. How can I help you today? You can ask me about courses, fees, admissions, hostel, placements, and campus facilities."
+  },
+  {
+    "id": 98,
+    "category": "General",
+    "question": "Hello",
+    "answer": "Greetings! I am your AI-based College Information Assistant. Feel free to ask any questions regarding courses, admission procedures, fee structures, or campus life."
+  },
+  {
+    "id": 99,
+    "category": "General",
+    "question": "Good morning",
+    "answer": "Good morning! Welcome to the college enquiry desk. How may I assist you with your academic questions today?"
+  },
+  {
+    "id": 100,
+    "category": "General",
+    "question": "Thank you",
+    "answer": "You are very welcome! If you have any further questions about our college, feel free to ask anytime. Have a wonderful day!"
+  },
+  {
+    "id": 101,
+    "category": "General",
+    "question": "Thanks for the help",
+    "answer": "Glad I could help! Let me know if you need information regarding any other department or facility."
+  },
+  {
+    "id": 102,
+    "category": "General",
+    "question": "Who are you?",
+    "answer": "I am the College Enquiry Chatbot, an AI-powered assistant built to provide instant, reliable answers to students, parents, and visitors about admissions, courses, fees, exams, and campus facilities."
+  },
+  {
+    "id": 103,
+    "category": "General",
+    "question": "What can you do?",
+    "answer": "I can answer questions regarding college courses, fee structure, admission criteria, departments, faculty, library rules, hostel amenities, transport routes, placement statistics, scholarships, and contact details."
+  },
+  {
+    "id": 104,
+    "category": "General",
+    "question": "Help me with college info",
+    "answer": "Sure! You can ask questions like: 'What courses are offered?', 'What is the B.Tech fee?', 'How to apply for admission?', 'Tell me about hostel facilities', or 'What is the placement record?'"
+  },
+  {
+    "id": 105,
+    "category": "Courses",
+    "question": "What are the engineering branches available?",
+    "answer": "We offer B.Tech in: 1) Computer Science & Engineering, 2) AI & Data Science, 3) Cybersecurity, 4) Electronics & Communication, 5) Electrical & Electronics, 6) Mechanical Engineering, and 7) Civil Engineering."
+  },
+  {
+    "id": 106,
+    "category": "Courses",
+    "question": "Is Artificial Intelligence course available?",
+    "answer": "Yes, we offer a specialized 4-year B.Tech program in 'Artificial Intelligence and Data Science' (AI & DS) with hands-on labs in Machine Learning, Deep Learning, NLP, and Computer Vision."
+  },
+  {
+    "id": 107,
+    "category": "Courses",
+    "question": "Do you offer BBA and commerce programs?",
+    "answer": "Yes, we offer a 3-year Bachelor of Business Administration (BBA) and Bachelor of Commerce (B.Com) with specializations in Finance, Digital Marketing, and International Business."
+  },
+  {
+    "id": 108,
+    "category": "Fees",
+    "question": "What is the fee for Computer Science engineering?",
+    "answer": "The annual tuition fee for B.Tech in Computer Science & Engineering (CSE) is approximately Rs. 1,05,000 per year."
+  },
+  {
+    "id": 109,
+    "category": "Fees",
+    "question": "Are there any hidden fees or extra charges?",
+    "answer": "No, all fee components (Tuition, Library, Laboratory, and Internet charges) are transparently listed in the official fee prospectus with no hidden charges."
+  },
+  {
+    "id": 110,
+    "category": "Admission",
+    "question": "Is there direct management quota admission?",
+    "answer": "Yes, a designated percentage of institutional quota seats are available for eligible candidates based on 10+2 merit and direct counseling at the admissions office."
+  },
+  {
+    "id": 111,
+    "category": "Admission",
+    "question": "Is there an age limit for undergraduate admissions?",
+    "answer": "As per university norms, candidates should generally be between 17 and 25 years of age as of 31st December of the admission year."
+  },
+  {
+    "id": 112,
+    "category": "Hostel",
+    "question": "Can first year students stay in the hostel?",
+    "answer": "Yes, separate dedicated hostel blocks are reserved for first-year students to ensure a safe, ragging-free, and supportive transition to campus life."
+  },
+  {
+    "id": 113,
+    "category": "Placement",
+    "question": "Does the placement cell provide aptitude and coding training?",
+    "answer": "Yes, from the 3rd year onwards, students undergo rigorous weekly training in Data Structures & Algorithms, Aptitude, Soft Skills, Mock HR Interviews, and Resume Building."
+  },
+  {
+    "id": 114,
+    "category": "Facilities",
+    "question": "Is the college campus ragging free?",
+    "answer": "Yes, our campus maintains a strict Zero-Tolerance Anti-Ragging Policy with 24/7 anti-ragging squad monitoring, CCTV surveillance, and immediate redressal committees as per Supreme Court & UGC norms."
+  },
+  {
+    "id": 115,
+    "category": "Library",
+    "question": "Is there a digital library with computers?",
+    "answer": "Yes, our digital library has 60 high-speed multimedia workstations providing free access to research repositories, e-journals, and video lectures."
+  },
+  {
+    "id": 116,
+    "category": "Examination",
+    "question": "What is the internal assessment weightage?",
+    "answer": "Internal assessment constitutes 40 marks per subject, calculated from two continuous assessment tests (CATs), laboratory work, assignments, and active class participation."
+  },
+  {
+    "id": 117,
+    "category": "Scholarships",
+    "question": "Is fee waiver available for economically weaker students?",
+    "answer": "Yes, the institution provides Tuition Fee Waiver (TFW) scheme seats and financial aid for meritorious students whose annual family income is below Rs. 2.5 Lakhs."
+  },
+  {
+    "id": 118,
+    "category": "Transport",
+    "question": "Are college buses equipped with GPS tracking?",
+    "answer": "Yes, all 35+ college buses are equipped with real-time GPS tracking and speed governors, allowing students and parents to track live bus locations via the college mobile app."
+  },
+  {
+    "id": 119,
+    "category": "College",
+    "question": "What is the dress code or uniform in the college?",
+    "answer": "Students are expected to adhere to formal and smart casual attire. Professional formals with lab coats are mandatory during laboratory sessions, campus placements, and institutional events."
+  },
+  {
+    "id": 120,
+    "category": "Clubs",
+    "question": "Does the college have an entrepreneurship or startup cell?",
+    "answer": "Yes, our Entrepreneurship Development Cell (EDC) and Incubation Center provide seed funding support, intellectual property (IP) guidance, and mentorship for student-led startups."
+  },
+  {
+    "id": 121,
+    "category": "Contact",
+    "question": "What is the emergency helpline number on campus?",
+    "answer": "Campus Emergency 24/7 Helpline: +91-1234567899, Campus Security Office: +91-1234567898, Health Center Emergency: +91-1234567897."
+  },
+  {
+    "id": 122,
+    "category": "Admission",
+    "question": "How can I check my admission application status?",
+    "answer": "You can check your application status by logging into the admissions portal (https://apex-college.edu/admissions) using your registered Application Number and Date of Birth."
+  },
+  {
+    "id": 123,
+    "category": "Fees",
+    "question": "How to pay college fees online?",
+    "answer": "Log in to the Student ERP portal (https://apex-college.edu/erp), navigate to the 'Fee Payment' section, select the semester, and proceed with Net Banking, UPI, or Credit/Debit Card payment."
+  },
+  {
+    "id": 124,
+    "category": "Courses",
+    "question": "Are certificate or value-added courses provided?",
+    "answer": "Yes, we provide industry-certified value-added courses in Cloud Computing (AWS/Azure), Full-Stack Development, Cyber Security, Blockchain, and Six Sigma in collaboration with industry partners."
+  },
+  {
+    "id": 125,
+    "category": "Facilities",
+    "question": "Is there an auditorium for college events?",
+    "answer": "Yes, our central auditorium has a seating capacity of 1,200 with state-of-the-art acoustics, stage lighting, and central air-conditioning for conferences and cultural fests."
+  },
+  {
+    "id": 126,
+    "category": "College",
+    "question": "What is the college timing?",
+    "answer": "Regular classes run from 8:30 AM to 4:30 PM, Monday through Friday. Campus gates open at 7:00 AM, and administrative offices operate until 5:00 PM."
+  },
+  {
+    "id": 127,
+    "category": "College",
+    "question": "When does college start?",
+    "answer": "Regular academic sessions start daily at 8:30 AM in the morning and conclude at 4:30 PM, Monday through Friday. Campus gates open at 7:00 AM."
+  },
+  {
+    "id": 128,
+    "category": "College",
+    "question": "When does college start and end?",
+    "answer": "College classes begin at 8:30 AM and conclude at 4:30 PM from Monday to Friday."
+  },
+  {
+    "id": 129,
+    "category": "College",
+    "question": "What time does college start?",
+    "answer": "Classes begin daily at 8:30 AM and conclude at 4:30 PM, Monday to Friday."
+  },
+  {
+    "id": 130,
+    "category": "College",
+    "question": "College timing",
+    "answer": "The regular college working hours are 8:30 AM to 4:30 PM from Monday to Friday."
+  },
+  {
+    "id": 131,
+    "category": "College",
+    "question": "College timings",
+    "answer": "The regular college working hours are 8:30 AM to 4:30 PM from Monday to Friday."
+  },
+  {
+    "id": 132,
+    "category": "College",
+    "question": "When does the college open?",
+    "answer": "The college campus gates open at 7:00 AM in the morning. Classes begin at 8:30 AM and finish at 4:30 PM."
+  },
+  {
+    "id": 133,
+    "category": "College",
+    "question": "What is the college opening and closing time?",
+    "answer": "The campus opens at 7:00 AM and closes at 9:00 PM for day scholars. Regular classes take place from 8:30 AM to 4:30 PM."
+  },
+  {
+    "id": 134,
+    "category": "Courses",
+    "question": "Which programs does the college offer?",
+    "answer": "We offer B.Tech (in CSE, AI & DS, ECE, Mechanical, Civil), BCA, BBA, B.Com, M.Tech, MCA, and MBA degree programs."
+  },
+  {
+    "id": 135,
+    "category": "Colleges",
+    "question": "List all colleges",
+    "answer": "Our Educational Group comprises 5 premier institutions:\n\n1. 🏛️ Apex Institute of Engineering & Technology (AIET)\n   • Focus: Engineering, AI & Technology (B.Tech, M.Tech, Ph.D)\n   • Location: Sector 62 Campus, Metro City\n\n2. 💼 Zenith College of Management & Technology (ZCMT)\n   • Focus: Business Administration & Computer Applications (MBA, MCA, BBA, BCA)\n   • Location: Knowledge Park II, Metro City\n\n3. 💊 Pioneer Institute of Pharmacy & Health Sciences (PIPHS)\n   • Focus: Pharmaceutical Sciences & Nursing (B.Pharm, D.Pharm, B.Sc Nursing)\n   • Location: Health City Campus, Sector 45\n\n4. 📚 Horizon College of Arts, Commerce & Science (HCACS)\n   • Focus: Liberal Arts, Commerce & Applied Sciences (B.Com Hons, B.Sc Data Science, BA Journalism, M.Sc)\n   • Location: University Enclave Campus\n\n5. ⚖️ Apex Global Law Academy (AGLA)\n   • Focus: Legal Studies & Jurisprudence (5-yr Integrated BA/BBA LL.B, 3-yr LL.B, LL.M)\n   • Location: Judicial Enclave, Sector 18"
+  },
+  {
+    "id": 136,
+    "category": "Colleges",
+    "question": "What colleges are available in the group?",
+    "answer": "We offer 5 distinguished colleges: 1) Apex Institute of Engineering & Technology, 2) Zenith College of Management & IT, 3) Pioneer Institute of Pharmacy & Health, 4) Horizon College of Arts & Sciences, and 5) Apex Global Law Academy."
+  },
+  {
+    "id": 137,
+    "category": "Colleges",
+    "question": "Which colleges are available?",
+    "answer": "You can explore 5 colleges under our group: Engineering (Apex AIET), Management & IT (Zenith ZCMT), Pharmacy & Healthcare (Pioneer PIPHS), Arts & Commerce (Horizon HCACS), and Law (Apex AGLA)."
+  },
+  {
+    "id": 138,
+    "category": "Colleges",
+    "question": "Show me the list of colleges",
+    "answer": "Here is the list of our 5 colleges:\n• Apex Engineering (B.Tech, M.Tech)\n• Zenith Management (MBA, MCA, BBA, BCA)\n• Pioneer Pharmacy (B.Pharm, D.Pharm)\n• Horizon Arts & Science (B.Com, B.Sc, BA)\n• Apex Law Academy (BA LLB, LLB, LLM)"
+  },
+  {
+    "id": 139,
+    "category": "Colleges",
+    "question": "Tell me about Apex Institute of Engineering and Technology",
+    "answer": "Apex Institute of Engineering & Technology (AIET) is our flagship NAAC 'A+' accredited autonomous engineering college offering B.Tech, M.Tech, and Ph.D. programs in CSE, AI & Data Science, Cyber Security, ECE, Mechanical, and Civil Engineering with a 92% placement rate."
+  },
+  {
+    "id": 140,
+    "category": "Colleges",
+    "question": "Tell me about Zenith College of Management and Technology",
+    "answer": "Zenith College of Management & Technology (ZCMT) offers premier management and IT education with MBA, MCA, BBA, and BCA programs, modern computer labs, Bloomberg terminals, live projects, and 100+ corporate recruiting partners."
+  },
+  {
+    "id": 141,
+    "category": "Colleges",
+    "question": "Tell me about Pioneer Institute of Pharmacy and Health Sciences",
+    "answer": "Pioneer Institute of Pharmacy & Health Sciences (PIPHS) is approved by PCI (Pharmacy Council of India) and AICTE. It offers B.Pharm (4 yrs), D.Pharm (2 yrs), M.Pharm, and B.Sc Nursing with modern pharmacology labs, medicinal gardens, and hospital affiliations."
+  },
+  {
+    "id": 142,
+    "category": "Colleges",
+    "question": "Tell me about Horizon College of Arts Commerce and Science",
+    "answer": "Horizon College of Arts, Commerce & Science (HCACS) offers UGC-recognized undergraduate and postgraduate programs including B.Com (Hons), B.Sc in Data Science & Biotechnology, BA in Journalism & Economics, and M.Sc programs."
+  },
+  {
+    "id": 143,
+    "category": "Colleges",
+    "question": "Tell me about Apex Global Law Academy",
+    "answer": "Apex Global Law Academy (AGLA) is recognized by the Bar Council of India (BCI). It provides 5-year Integrated BA LL.B (Hons), BBA LL.B (Hons), 3-year LL.B, and LL.M programs with state-of-the-art moot court halls and legal aid clinics."
+  },
+  {
+    "id": 144,
+    "category": "Colleges",
+    "question": "What courses are offered in Zenith College of Management?",
+    "answer": "Zenith College offers:\n• Master of Business Administration (MBA - 2 Years)\n• Master of Computer Applications (MCA - 2 Years)\n• Bachelor of Business Administration (BBA - 3 Years)\n• Bachelor of Computer Applications (BCA - 3 Years)"
+  },
+  {
+    "id": 145,
+    "category": "Colleges",
+    "question": "What courses are offered in Pioneer Pharmacy Institute?",
+    "answer": "Pioneer Institute of Pharmacy offers:\n• Bachelor of Pharmacy (B.Pharm - 4 Years)\n• Diploma in Pharmacy (D.Pharm - 2 Years)\n• Master of Pharmacy (M.Pharm Pharmaceutics / Pharmacology - 2 Years)\n• Bachelor of Science in Nursing (B.Sc Nursing - 4 Years)"
+  },
+  {
+    "id": 146,
+    "category": "Colleges",
+    "question": "What courses are offered in Horizon College?",
+    "answer": "Horizon College offers:\n• B.Com (Hons) in Accounting & Finance\n• B.Sc in Data Science & Artificial Intelligence\n• B.Sc in Biotechnology\n• BA in Journalism & Mass Communication\n• M.Sc in Data Science & Analytics\n• M.Com in International Business"
+  },
+  {
+    "id": 147,
+    "category": "Colleges",
+    "question": "What courses are offered in Apex Law Academy?",
+    "answer": "Apex Law Academy offers:\n• 5-Year Integrated BA LL.B (Hons)\n• 5-Year Integrated BBA LL.B (Hons)\n• 3-Year LL.B (for graduates)\n• 1-Year LL.M in Corporate Law & Constitutional Law"
+  },
+  {
+    "id": 148,
+    "category": "Colleges",
+    "question": "What is the fee structure for Zenith College of Management?",
+    "answer": "Zenith College annual tuition fee structure:\n• MBA: Approx Rs. 1,20,000 / year\n• MCA: Approx Rs. 70,000 / year\n• BBA: Approx Rs. 50,000 / year\n• BCA: Approx Rs. 60,000 / year (Payable in 2 semester installments)."
+  },
+  {
+    "id": 149,
+    "category": "Colleges",
+    "question": "What is the fee structure for Pioneer Pharmacy College?",
+    "answer": "Pioneer Pharmacy Institute annual fee structure:\n• B.Pharm: Approx Rs. 95,000 / year\n• D.Pharm: Approx Rs. 50,000 / year\n• M.Pharm: Approx Rs. 1,10,000 / year\n• B.Sc Nursing: Approx Rs. 85,000 / year."
+  },
+  {
+    "id": 150,
+    "category": "Colleges",
+    "question": "What is the fee structure for Horizon Arts and Science College?",
+    "answer": "Horizon College annual fee structure:\n• B.Com (Hons): Approx Rs. 40,000 / year\n• B.Sc Data Science: Approx Rs. 45,000 / year\n• BA Journalism: Approx Rs. 35,000 / year\n• M.Sc Data Science: Approx Rs. 60,000 / year."
+  },
+  {
+    "id": 151,
+    "category": "Colleges",
+    "question": "What is the fee structure for Apex Law Academy?",
+    "answer": "Apex Law Academy annual fee structure:\n• 5-Year BA LL.B / BBA LL.B: Approx Rs. 80,000 / year\n• 3-Year LL.B: Approx Rs. 60,000 / year\n• LL.M: Approx Rs. 70,000 / year."
+  },
+  {
+    "id": 152,
+    "category": "Colleges",
+    "question": "Which college offers Pharmacy or Medical courses?",
+    "answer": "Pioneer Institute of Pharmacy & Health Sciences (PIPHS) offers pharmaceutical and healthcare courses including B.Pharm, D.Pharm, M.Pharm, and B.Sc Nursing."
+  },
+  {
+    "id": 153,
+    "category": "Colleges",
+    "question": "Which college offers Law or LLB courses?",
+    "answer": "Apex Global Law Academy (AGLA) offers Bar Council of India (BCI) approved Law programs: BA LL.B (Hons), BBA LL.B, 3-Year LL.B, and LL.M."
+  },
+  {
+    "id": 154,
+    "category": "Colleges",
+    "question": "Which college offers MBA or BBA courses?",
+    "answer": "Zenith College of Management & Technology (ZCMT) offers premier MBA and BBA programs with dual specializations in Finance, HR, Marketing, and Business Analytics."
+  },
+  {
+    "id": 155,
+    "category": "Colleges",
+    "question": "Which college offers B.Tech or Engineering courses?",
+    "answer": "Apex Institute of Engineering & Technology (AIET) offers B.Tech in CSE, AI & Data Science, Cybersecurity, ECE, Mechanical, and Civil Engineering."
+  },
+  {
+    "id": 156,
+    "category": "Colleges",
+    "question": "Where are the different college campuses located?",
+    "answer": "Campus Locations in Metro City:\n1. Apex Engineering: Sector 62 Campus, Tech Zone IV\n2. Zenith Management & IT: Knowledge Park II Campus\n3. Pioneer Pharmacy: Health City Campus, Sector 45\n4. Horizon Arts & Science: University Enclave Campus\n5. Apex Law Academy: Judicial Enclave, Sector 18"
+  },
+  {
+    "id": 157,
+    "category": "Colleges",
+    "question": "What are the contact numbers and helpline for all colleges?",
+    "answer": "Central Admissions Helpline for all 5 colleges: +91-1234567890 / Toll-Free: 1800-123-4567. Email: admissions@apex-group.edu. Official Portal: https://apex-group.edu."
+  }
+]

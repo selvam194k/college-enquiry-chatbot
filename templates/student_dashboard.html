@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - {{ student.name }} | Apex Group</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Top Global Navbar -->
+    <header class="dashboard-navbar">
+        <div class="nav-left">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <span class="brand-icon">🎓</span>
+                <div class="brand-details">
+                    <span class="brand-title">Student Services Portal</span>
+                    <span class="brand-sub">{{ student_college.short_name }}</span>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="{{ url_for('index') }}" class="nav-pill-btn">
+                <span>🤖 Main Chatbot</span>
+            </a>
+            <div class="user-profile-badge">
+                <div class="user-avatar">🎓</div>
+                <div class="user-info-text">
+                    <span class="user-name">{{ student.name }}</span>
+                    <span class="user-role">{{ student.student_id_or_dept or 'Student' }}</span>
+                </div>
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn" title="Sign Out">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Dashboard Sidebar / Tabs -->
+        <aside class="dashboard-sidebar">
+            <div class="student-mini-card">
+                <div class="mini-avatar">🎓</div>
+                <h4>{{ student.name }}</h4>
+                <p class="mini-email">{{ student.email }}</p>
+                <div class="student-college-tag">
+                    {{ student_college.icon }} {{ student_college.short_name }}
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="sidebar-link active" onclick="switchDashboardTab('chatTab', this)">
+                    <span class="menu-icon">🤖</span>
+                    <span>AI Enquiry Chatbot</span>
+                </button>
+                <button class="sidebar-link" onclick="switchDashboardTab('inquiriesTab', this)">
+                    <span class="menu-icon">📨</span>
+                    <span>My Inquiries & Tickets</span>
+                    {% if inquiries|length > 0 %}
+                        <span class="menu-badge">{{ inquiries|length }}</span>
+                    {% endif %}
+                </button>
+                <button class="sidebar-link" onclick="switchDashboardTab('noticesTab', this)">
+                    <span class="menu-icon">📢</span>
+                    <span>Notice Board</span>
+                    {% if announcements|length > 0 %}
+                        <span class="menu-badge notice-badge">{{ announcements|length }}</span>
+                    {% endif %}
+                </button>
+                <button class="sidebar-link" onclick="switchDashboardTab('collegeTab', this)">
+                    <span class="menu-icon">🏛️</span>
+                    <span>My College Info</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-help-box">
+                <h5>Need Official Help?</h5>
+                <p>Have an urgent query? Submit a support ticket directly to college staff.</p>
+                <button class="btn btn-outline btn-sm" onclick="openNewInquiryModal()">+ Submit Inquiry</button>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="dashboard-main">
+            <!-- Flash Message Banner -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container" style="margin-bottom: 20px;">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <span class="alert-icon">ℹ️</span>
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- TAB 1: AI Chatbot -->
+            <section id="chatTab" class="tab-pane active">
+                <div class="pane-header">
+                    <div>
+                        <h2>Personalized AI College Assistant</h2>
+                        <p>Ask instant questions about your courses, fees, exams, hostel, and placements.</p>
+                    </div>
+                    <div class="college-indicator-pill">
+                        <span>Institution: <strong>{{ student_college.name }}</strong></span>
+                    </div>
+                </div>
+
+                <!-- Chatbot Widget Card -->
+                <div class="student-chat-card">
+                    <!-- Suggestions -->
+                    <div class="suggestions-container" style="padding: 10px 16px; border-radius: 12px 12px 0 0;">
+                        <div class="suggestions-grid">
+                            <button class="chip" onclick="sendCustomQuery('What is the fee structure?')">💰 Fees</button>
+                            <button class="chip" onclick="sendCustomQuery('What is the college timing?')">⏰ Timings</button>
+                            <button class="chip" onclick="sendCustomQuery('What are the hostel rules?')">🏢 Hostel</button>
+                            <button class="chip" onclick="sendCustomQuery('How are placements in our college?')">💼 Placements</button>
+                            <button class="chip" onclick="sendCustomQuery('What scholarships can I apply for?')">🏆 Scholarships</button>
+                            <button class="chip" onclick="sendCustomQuery('How to apply for exam revaluation?')">📝 Examinations</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Body -->
+                    <div class="chat-body" id="studentChatBody" style="height: 440px;">
+                        <div class="message-wrapper bot-message-wrapper">
+                            <div class="bot-avatar">🤖</div>
+                            <div class="message-content">
+                                <div class="message-bubble bot-bubble">
+                                    <p>👋 Hello <strong>{{ student.name }}</strong>! I am your AI assistant for <strong>{{ student_college.name }}</strong>.</p>
+                                    <p>Feel free to ask any question regarding admissions, semester fees, hostel facilities, departments, or exams.</p>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="category-tag">AI Assistant</span>
+                                    <span class="message-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator-wrapper" id="studentTypingIndicator" style="display: none;">
+                        <div class="bot-avatar">🤖</div>
+                        <div class="typing-bubble">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+
+                    <!-- Chat Footer -->
+                    <footer class="chat-footer">
+                        <form id="studentChatForm" class="input-form">
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="studentChatInput" 
+                                    class="chat-input" 
+                                    placeholder="Type your question here (e.g. What is the semester fee?)..." 
+                                    autocomplete="off" 
+                                    required
+                                >
+                            </div>
+                            <button type="submit" class="send-btn" id="studentSendBtn">
+                                <span>Send</span>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- TAB 2: Inquiries / Support Tickets -->
+            <section id="inquiriesTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>My Official Inquiries & Support Tickets</h2>
+                        <p>Track your questions submitted directly to the college administration.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openNewInquiryModal()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Submit New Inquiry</span>
+                    </button>
+                </div>
+
+                <div class="inquiries-list">
+                    {% if inquiries %}
+                        {% for inq in inquiries %}
+                            <div class="inquiry-card status-{{ inq.status }}">
+                                <div class="inquiry-header">
+                                    <div class="inquiry-title-area">
+                                        <span class="status-pill status-pill-{{ inq.status }}">
+                                            {% if inq.status == 'resolved' %}✓ Resolved{% elif inq.status == 'in_progress' %}⏳ In Progress{% else %}🕒 Pending{% endif %}
+                                        </span>
+                                        <span class="category-pill">{{ inq.category }}</span>
+                                        <h3 class="inquiry-subject">{{ inq.subject }}</h3>
+                                    </div>
+                                    <span class="inquiry-date">{{ inq.created_at }}</span>
+                                </div>
+
+                                <div class="inquiry-body">
+                                    <p class="inquiry-msg"><strong>Your Query:</strong> {{ inq.message }}</p>
+                                    {% if inq.admin_response %}
+                                        <div class="admin-reply-box">
+                                            <div class="admin-reply-header">
+                                                <span class="admin-reply-author">🏛️ Response from: <strong>{{ inq.admin_name or 'College Administration' }}</strong></span>
+                                                <span class="admin-reply-time">{{ inq.updated_at }}</span>
+                                            </div>
+                                            <p class="admin-reply-text">{{ inq.admin_response }}</p>
+                                        </div>
+                                    {% else %}
+                                        <div class="pending-notice">
+                                            <span>⏳ Your inquiry is under review by the admissions/administrative staff.</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">📨</div>
+                            <h3>No inquiries submitted yet</h3>
+                            <p>If you have any official inquiry, fee clarification, or admission question, click below to submit a ticket.</p>
+                            <button class="btn btn-primary" onclick="openNewInquiryModal()">Submit Your First Inquiry</button>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- TAB 3: Notice Board -->
+            <section id="noticesTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>College Notice Board & Circulars</h2>
+                        <p>Official notices and announcements from {{ student_college.name }}.</p>
+                    </div>
+                </div>
+
+                <div class="notices-grid">
+                    {% if announcements %}
+                        {% for notice in announcements %}
+                            <div class="notice-card priority-{{ notice.priority }}">
+                                <div class="notice-card-header">
+                                    <span class="priority-tag priority-tag-{{ notice.priority }}">
+                                        {% if notice.priority == 'urgent' %}🚨 Urgent{% elif notice.priority == 'important' %}⭐ Important{% else %}📌 Notice{% endif %}
+                                    </span>
+                                    <span class="notice-date">{{ notice.created_at }}</span>
+                                </div>
+                                <h3 class="notice-title">{{ notice.title }}</h3>
+                                <p class="notice-content">{{ notice.content }}</p>
+                                <div class="notice-footer">
+                                    <span>Issued by: <strong>{{ notice.author }}</strong></span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">📢</div>
+                            <h3>No active announcements</h3>
+                            <p>Check back later for circulars and academic updates.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- TAB 4: College Info -->
+            <section id="collegeTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>Institutional Profile & Information</h2>
+                        <p>Details for {{ student_college.name }}</p>
+                    </div>
+                </div>
+
+                <div class="college-info-grid">
+                    <div class="info-card highlight-card">
+                        <div class="info-card-header">
+                            <span class="college-large-icon">{{ student_college.icon }}</span>
+                            <div>
+                                <h3>{{ student_college.name }}</h3>
+                                <span class="badge-accreditation">{{ student_college.accreditation }}</span>
+                            </div>
+                        </div>
+                        <div class="info-details-list">
+                            <div class="info-item">
+                                <span class="item-label">Category:</span>
+                                <span class="item-value">{{ student_college.category }}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="item-label">Campus Location:</span>
+                                <span class="item-value">{{ student_college.campus }}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="item-label">Tuition Range:</span>
+                                <span class="item-value">{{ student_college.fees_range }}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="item-label">Key Highlights:</span>
+                                <span class="item-value">{{ student_college.highlights }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🎓 Programs & Degrees Offered</h3>
+                        <ul class="degree-pill-list">
+                            {% for deg in student_college.degrees %}
+                                <li class="degree-pill">{{ deg }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for New Inquiry -->
+    <div class="modal-overlay" id="inquiryModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>📝 Submit Official College Inquiry</h3>
+                <button class="modal-close-btn" onclick="closeNewInquiryModal()">&times;</button>
+            </div>
+            <form action="{{ url_for('student_inquiries_api') }}" method="POST" class="modal-form">
+                <div class="form-group">
+                    <label for="inqCategory" class="form-label">Category</label>
+                    <select name="category" id="inqCategory" class="form-control">
+                        <option value="Admission">Admission & Eligibility</option>
+                        <option value="Fees">Tuition & Exam Fees</option>
+                        <option value="Scholarships">Scholarships & Financial Aid</option>
+                        <option value="Hostel">Hostel & Accommodation</option>
+                        <option value="Examination">Examinations & Grade Cards</option>
+                        <option value="Transport">Bus & Transportation</option>
+                        <option value="General" selected>General Administration</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inqSubject" class="form-label">Subject *</label>
+                    <input type="text" name="subject" id="inqSubject" class="form-control" placeholder="e.g. Request for semester 2 syllabus & bus pass renewal" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="inqMessage" class="form-label">Detailed Message *</label>
+                    <textarea name="message" id="inqMessage" class="form-control" rows="5" placeholder="Explain your inquiry in detail..." required></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeNewInquiryModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchDashboardTab(tabId, btn) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-link').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function openNewInquiryModal() {
+            document.getElementById('inquiryModal').style.display = 'flex';
+        }
+
+        function closeNewInquiryModal() {
+            document.getElementById('inquiryModal').style.display = 'none';
+        }
+
+        // Student Chatbot handler
+        const chatForm = document.getElementById('studentChatForm');
+        const chatInput = document.getElementById('studentChatInput');
+        const chatBody = document.getElementById('studentChatBody');
+        const typingIndicator = document.getElementById('studentTypingIndicator');
+
+        chatForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+            appendUserMessage(message);
+            chatInput.value = '';
+            await fetchBotReply(message);
+        });
+
+        function sendCustomQuery(query) {
+            appendUserMessage(query);
+            fetchBotReply(query);
+        }
+
+        function appendUserMessage(text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'message-wrapper user-message-wrapper';
+            wrapper.innerHTML = `
+                <div class="message-content">
+                    <div class="message-bubble user-bubble">
+                        <p>${escapeHTML(text)}</p>
+                    </div>
+                    <div class="message-meta user-meta">
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+                <div class="user-avatar">🎓</div>
+            `;
+            chatBody.appendChild(wrapper);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        async function fetchBotReply(userQuery) {
+            typingIndicator.style.display = 'flex';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: userQuery })
+                });
+                const data = await res.json();
+                typingIndicator.style.display = 'none';
+
+                const botWrapper = document.createElement('div');
+                botWrapper.className = 'message-wrapper bot-message-wrapper';
+                botWrapper.innerHTML = `
+                    <div class="bot-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble bot-bubble">
+                            <p>${data.answer.replace(/\n/g, '<br>')}</p>
+                        </div>
+                        <div class="message-meta">
+                            <span class="category-tag">${escapeHTML(data.category || 'General')}</span>
+                            <span class="message-time">Just now • ${(data.confidence * 100).toFixed(0)}% confidence</span>
+                        </div>
+                    </div>
+                `;
+                chatBody.appendChild(botWrapper);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            } catch (err) {
+                typingIndicator.style.display = 'none';
+                console.error(err);
+            }
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag] || tag));
+        }
+    </script>
+</body>
+</html>

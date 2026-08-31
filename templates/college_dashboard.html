@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Administration Portal - {{ admin.name }} | Apex Group</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Top Global Navbar -->
+    <header class="dashboard-navbar admin-navbar">
+        <div class="nav-left">
+            <a href="{{ url_for('index') }}" class="nav-brand">
+                <span class="brand-icon">🏛️</span>
+                <div class="brand-details">
+                    <span class="brand-title">College Administration Portal</span>
+                    <span class="brand-sub">{{ admin_college.name }}</span>
+                </div>
+            </a>
+        </div>
+        <div class="nav-right">
+            <a href="{{ url_for('index') }}" class="nav-pill-btn">
+                <span>🤖 Public Chatbot</span>
+            </a>
+            <div class="user-profile-badge admin-badge">
+                <div class="user-avatar admin-avatar">🏛️</div>
+                <div class="user-info-text">
+                    <span class="user-name">{{ admin.name }}</span>
+                    <span class="user-role">{{ admin.student_id_or_dept or 'Administrator' }}</span>
+                </div>
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn" title="Sign Out">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Dashboard Sidebar / Tabs -->
+        <aside class="dashboard-sidebar admin-sidebar">
+            <div class="student-mini-card admin-mini-card">
+                <div class="mini-avatar admin-avatar">🏛️</div>
+                <h4>{{ admin.name }}</h4>
+                <p class="mini-email">{{ admin.email }}</p>
+                <div class="student-college-tag admin-tag">
+                    {{ admin_college.icon }} {{ admin_college.short_name }}
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="sidebar-link active" onclick="switchAdminTab('overviewTab', this)">
+                    <span class="menu-icon">📊</span>
+                    <span>Overview & Analytics</span>
+                </button>
+                <button class="sidebar-link" onclick="switchAdminTab('inquiriesTab', this)">
+                    <span class="menu-icon">📨</span>
+                    <span>Student Inquiries</span>
+                    {% if analytics.pending_inquiries > 0 %}
+                        <span class="menu-badge notice-badge">{{ analytics.pending_inquiries }} New</span>
+                    {% endif %}
+                </button>
+                <button class="sidebar-link" onclick="switchAdminTab('faqsTab', this)">
+                    <span class="menu-icon">📚</span>
+                    <span>Knowledge Base (FAQs)</span>
+                    <span class="menu-badge">{{ faqs|length }}</span>
+                </button>
+                <button class="sidebar-link" onclick="switchAdminTab('noticesTab', this)">
+                    <span class="menu-icon">📢</span>
+                    <span>Notice Board Manager</span>
+                </button>
+                <button class="sidebar-link" onclick="switchAdminTab('studentsTab', this)">
+                    <span class="menu-icon">👥</span>
+                    <span>Registered Students</span>
+                    <span class="menu-badge">{{ students|length }}</span>
+                </button>
+                <button class="sidebar-link" onclick="switchAdminTab('logsTab', this)">
+                    <span class="menu-icon">🔍</span>
+                    <span>Chat Query Logs</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-help-box admin-quick-box">
+                <h5>AI Engine Status</h5>
+                <p class="nlp-status-text">🟢 TF-IDF & Cosine Similarity Online ({{ faqs|length }} FAQs Indexed)</p>
+                <button class="btn btn-outline btn-sm btn-block" onclick="openAddFaqModal()">+ Add New FAQ</button>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="dashboard-main">
+            <!-- Flash Message Banner -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container" style="margin-bottom: 20px;">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                <span class="alert-icon">ℹ️</span>
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- TAB 1: Overview & Analytics -->
+            <section id="overviewTab" class="tab-pane active">
+                <div class="pane-header">
+                    <div>
+                        <h2>Institutional Administration Overview</h2>
+                        <p>Real-time analytics and management controls for {{ admin_college.name }}</p>
+                    </div>
+                    <div class="header-actions-group">
+                        <button class="btn btn-primary" onclick="openAddFaqModal()">+ Add FAQ</button>
+                        <button class="btn btn-outline" onclick="openAddNoticeModal()">+ Post Notice</button>
+                    </div>
+                </div>
+
+                <!-- KPI Metric Cards Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap" style="background: rgba(37, 99, 235, 0.1); color: #2563eb;">💬</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Bot Inquiries</span>
+                            <h3 class="stat-value">{{ analytics.total_queries }}</h3>
+                            <span class="stat-note">Processed by local NLP</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap" style="background: rgba(13, 148, 136, 0.1); color: #0d9488;">🎯</div>
+                        <div class="stat-info">
+                            <span class="stat-label">NLP Model Accuracy</span>
+                            <h3 class="stat-value">{{ (analytics.avg_confidence * 100)|round(0) }}%</h3>
+                            <span class="stat-note">Avg confidence score</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">📨</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Pending Inquiries</span>
+                            <h3 class="stat-value">{{ analytics.pending_inquiries }}</h3>
+                            <span class="stat-note">{{ analytics.total_inquiries }} total tickets</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">📚</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Knowledge Base FAQs</span>
+                            <h3 class="stat-value" id="statFaqCount">{{ faqs|length }}</h3>
+                            <span class="stat-note">Active question vectors</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Breakdown Row -->
+                <div class="analytics-panels-row">
+                    <!-- Top Categories -->
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h3>🔥 Most Inquired Topics</h3>
+                        </div>
+                        <div class="categories-breakdown-list">
+                            {% if analytics.top_categories %}
+                                {% for cat in analytics.top_categories %}
+                                    <div class="cat-bar-item">
+                                        <div class="cat-bar-info">
+                                            <span class="cat-name">{{ cat.category }}</span>
+                                            <span class="cat-count">{{ cat.count }} queries</span>
+                                        </div>
+                                        <div class="cat-bar-track">
+                                            <div class="cat-bar-fill" style="width: {{ (cat.count / analytics.total_queries * 100) if analytics.total_queries > 0 else 50 }}%;"></div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">No query logs recorded yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Quick Inquiries Preview -->
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h3>⚡ Recent Student Inquiries</h3>
+                            <button class="btn-text" onclick="switchAdminTab('inquiriesTab', document.querySelectorAll('.sidebar-link')[1])">View All &rarr;</button>
+                        </div>
+                        <div class="mini-inquiries-list">
+                            {% if inquiries %}
+                                {% for inq in inquiries[:4] %}
+                                    <div class="mini-inquiry-row">
+                                        <div class="mini-inquiry-main">
+                                            <span class="status-pill status-pill-{{ inq.status }}">
+                                                {{ inq.status|capitalize }}
+                                            </span>
+                                            <strong>{{ inq.student_name }}</strong>: {{ inq.subject }}
+                                        </div>
+                                        <button class="btn btn-outline btn-xs" onclick="openReplyModal({{ inq.id }}, '{{ inq.student_name|escape }}', '{{ inq.subject|escape }}', '{{ inq.message|escape }}', '{{ inq.admin_response|escape if inq.admin_response else '' }}')">
+                                            {% if inq.status == 'resolved' %}View / Edit Reply{% else %}Reply Now{% endif %}
+                                        </button>
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted">No student inquiries received yet.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Student Inquiries Helpdesk -->
+            <section id="inquiriesTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>Student Support Tickets & Inquiries</h2>
+                        <p>Review questions submitted by registered students and provide official replies.</p>
+                    </div>
+                </div>
+
+                <div class="inquiries-list">
+                    {% if inquiries %}
+                        {% for inq in inquiries %}
+                            <div class="inquiry-card status-{{ inq.status }}">
+                                <div class="inquiry-header">
+                                    <div class="inquiry-title-area">
+                                        <span class="status-pill status-pill-{{ inq.status }}">
+                                            {% if inq.status == 'resolved' %}✓ Resolved{% elif inq.status == 'in_progress' %}⏳ In Progress{% else %}🕒 Pending Review{% endif %}
+                                        </span>
+                                        <span class="category-pill">{{ inq.category }}</span>
+                                        <h3 class="inquiry-subject">{{ inq.subject }}</h3>
+                                    </div>
+                                    <span class="inquiry-date">{{ inq.created_at }}</span>
+                                </div>
+
+                                <div class="inquiry-student-info">
+                                    <span>👤 Student: <strong>{{ inq.student_name }}</strong> ({{ inq.student_email }})</span>
+                                </div>
+
+                                <div class="inquiry-body">
+                                    <p class="inquiry-msg">{{ inq.message }}</p>
+                                    {% if inq.admin_response %}
+                                        <div class="admin-reply-box">
+                                            <div class="admin-reply-header">
+                                                <span class="admin-reply-author">🏛️ Sent Reply by: <strong>{{ inq.admin_name }}</strong></span>
+                                                <span class="admin-reply-time">{{ inq.updated_at }}</span>
+                                            </div>
+                                            <p class="admin-reply-text">{{ inq.admin_response }}</p>
+                                        </div>
+                                    {% endif %}
+                                    <div class="inquiry-actions-bar">
+                                        <button class="btn btn-primary btn-sm" onclick="openReplyModal({{ inq.id }}, '{{ inq.student_name|escape }}', '{{ inq.subject|escape }}', '{{ inq.message|escape }}', '{{ inq.admin_response|escape if inq.admin_response else '' }}')">
+                                            {% if inq.admin_response %}✏️ Edit Reply{% else %}✉️ Write Reply{% endif %}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">📨</div>
+                            <h3>No inquiries found</h3>
+                            <p>All student queries have been addressed or none have been submitted yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <!-- TAB 3: FAQ Knowledge Base Manager -->
+            <section id="faqsTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>FAQ Knowledge Base Manager</h2>
+                        <p>Manage, add, edit, or delete FAQ entries. Updating FAQs automatically retrains the AI model in real time.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddFaqModal()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add New FAQ</span>
+                    </button>
+                </div>
+
+                <!-- Search and Filter Bar -->
+                <div class="faq-filter-bar">
+                    <div class="search-box-wrap">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="faqSearchInput" class="form-control" placeholder="Search FAQs by keyword, question, or category..." onkeyup="filterFaqsTable()">
+                    </div>
+                    <div class="total-badge-indicator">
+                        <span>Showing <strong id="visibleFaqCount">{{ faqs|length }}</strong> of {{ faqs|length }} FAQs</span>
+                    </div>
+                </div>
+
+                <!-- FAQs Table -->
+                <div class="table-card">
+                    <table class="data-table" id="faqsTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">ID</th>
+                                <th style="width: 130px;">Category</th>
+                                <th style="width: 35%;">Question</th>
+                                <th>Answer</th>
+                                <th style="width: 140px; text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for faq in faqs %}
+                                <tr id="faq-row-{{ faq.id }}">
+                                    <td><code>#{{ faq.id }}</code></td>
+                                    <td><span class="category-pill">{{ faq.category }}</span></td>
+                                    <td class="faq-question-cell"><strong>{{ faq.question }}</strong></td>
+                                    <td class="faq-answer-cell">{{ faq.answer }}</td>
+                                    <td style="text-align: right;">
+                                        <button class="btn btn-outline btn-xs" onclick="openEditFaqModal({{ faq.id }}, '{{ faq.category|escape }}', '{{ faq.question|escape }}', '{{ faq.answer|escape }}')">✏️ Edit</button>
+                                        <button class="btn btn-danger btn-xs" onclick="deleteFaq({{ faq.id }})">🗑️</button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 4: Notice Board Manager -->
+            <section id="noticesTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>Notice Board Publisher</h2>
+                        <p>Create and manage official announcements visible on the student portal.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddNoticeModal()">+ Post New Notice</button>
+                </div>
+
+                <div class="notices-grid">
+                    {% for notice in announcements %}
+                        <div class="notice-card priority-{{ notice.priority }}" id="notice-card-{{ notice.id }}">
+                            <div class="notice-card-header">
+                                <span class="priority-tag priority-tag-{{ notice.priority }}">
+                                    {% if notice.priority == 'urgent' %}🚨 Urgent{% elif notice.priority == 'important' %}⭐ Important{% else %}📌 Notice{% endif %}
+                                </span>
+                                <div class="notice-actions">
+                                    <span class="notice-date">{{ notice.created_at }}</span>
+                                    <button class="btn-icon-delete" title="Delete Announcement" onclick="deleteNotice({{ notice.id }})">&times;</button>
+                                </div>
+                            </div>
+                            <h3 class="notice-title">{{ notice.title }}</h3>
+                            <p class="notice-content">{{ notice.content }}</p>
+                            <div class="notice-footer">
+                                <span>Author: <strong>{{ notice.author }}</strong></span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- TAB 5: Registered Students -->
+            <section id="studentsTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>Registered Students Directory</h2>
+                        <p>Students who have registered accounts for {{ admin_college.name }}</p>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Roll No / Dept</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if students %}
+                                {% for s in students %}
+                                    <tr>
+                                        <td><strong>{{ s.name }}</strong></td>
+                                        <td><code>{{ s.email }}</code></td>
+                                        <td>{{ s.student_id_or_dept or 'N/A' }}</td>
+                                        <td>{{ s.phone or 'N/A' }}</td>
+                                        <td>{{ s.created_at }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: #64748b; padding: 24px;">No registered students found for this institution.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 6: Chat Query Logs -->
+            <section id="logsTab" class="tab-pane">
+                <div class="pane-header">
+                    <div>
+                        <h2>Recent Chatbot Query Logs & Analytics</h2>
+                        <p>Audit questions submitted to the AI assistant to identify knowledge base gaps and trending topics.</p>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User / Role</th>
+                                <th>Query Asked</th>
+                                <th>Matched FAQ</th>
+                                <th>Category</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if analytics.recent_queries %}
+                                {% for q in analytics.recent_queries %}
+                                    <tr>
+                                        <td><small>{{ q.created_at }}</small></td>
+                                        <td>
+                                            {% if q.user_name %}
+                                                <strong>{{ q.user_name }}</strong> <small>({{ q.role }})</small>
+                                            {% else %}
+                                                <span class="text-muted">Guest / Public</span>
+                                            {% endif %}
+                                        </td>
+                                        <td><strong>{{ q.query_text }}</strong></td>
+                                        <td>{{ q.matched_question or '-' }}</td>
+                                        <td><span class="category-pill">{{ q.category or 'Unknown' }}</span></td>
+                                        <td>
+                                            {% if q.confidence >= 0.70 %}
+                                                <span class="badge-confidence badge-high">{{ (q.confidence * 100)|round(0) }}%</span>
+                                            {% elif q.confidence >= 0.35 %}
+                                                <span class="badge-confidence badge-med">{{ (q.confidence * 100)|round(0) }}%</span>
+                                            {% else %}
+                                                <span class="badge-confidence badge-low">{{ (q.confidence * 100)|round(0) }}% (Fallback)</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #64748b; padding: 24px;">No chatbot queries recorded yet.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: Reply to Inquiry -->
+    <div class="modal-overlay" id="replyModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>✉️ Reply to Student Inquiry</h3>
+                <button class="modal-close-btn" onclick="closeReplyModal()">&times;</button>
+            </div>
+            <form id="replyForm" onsubmit="submitInquiryReply(event)" class="modal-form">
+                <input type="hidden" id="replyInquiryId">
+                <div class="form-group">
+                    <label class="form-label">Student Name & Subject</label>
+                    <div id="replyModalHeaderInfo" class="modal-preview-box"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Student's Query</label>
+                    <div id="replyModalMessageText" class="modal-preview-box query-box"></div>
+                </div>
+                <div class="form-group">
+                    <label for="replyResponseText" class="form-label">Official Administrative Response *</label>
+                    <textarea id="replyResponseText" class="form-control" rows="5" placeholder="Type official response to student..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="replyStatusSelect" class="form-label">Ticket Status</label>
+                    <select id="replyStatusSelect" class="form-control">
+                        <option value="resolved" selected>✓ Mark as Resolved</option>
+                        <option value="in_progress">⏳ In Progress</option>
+                        <option value="pending">🕒 Keep Pending</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeReplyModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="sendReplyBtn">Send Response</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add FAQ -->
+    <div class="modal-overlay" id="addFaqModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>📚 Add New Knowledge Base FAQ</h3>
+                <button class="modal-close-btn" onclick="closeAddFaqModal()">&times;</button>
+            </div>
+            <form id="addFaqForm" onsubmit="submitAddFaq(event)" class="modal-form">
+                <div class="form-group">
+                    <label for="newFaqCategory" class="form-label">Category *</label>
+                    <input type="text" id="newFaqCategory" class="form-control" placeholder="e.g. Admission, Fees, Courses, Hostel, Scholarships" required>
+                </div>
+                <div class="form-group">
+                    <label for="newFaqQuestion" class="form-label">Question / Inquiry *</label>
+                    <input type="text" id="newFaqQuestion" class="form-control" placeholder="e.g. What is the eligibility for AI & Data Science?" required>
+                </div>
+                <div class="form-group">
+                    <label for="newFaqAnswer" class="form-label">Official Answer *</label>
+                    <textarea id="newFaqAnswer" class="form-control" rows="5" placeholder="Provide complete, accurate answer..." required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAddFaqModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveNewFaqBtn">Save & Retrain AI Model</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit FAQ -->
+    <div class="modal-overlay" id="editFaqModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>✏️ Edit Knowledge Base FAQ</h3>
+                <button class="modal-close-btn" onclick="closeEditFaqModal()">&times;</button>
+            </div>
+            <form id="editFaqForm" onsubmit="submitEditFaq(event)" class="modal-form">
+                <input type="hidden" id="editFaqId">
+                <div class="form-group">
+                    <label for="editFaqCategory" class="form-label">Category *</label>
+                    <input type="text" id="editFaqCategory" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editFaqQuestion" class="form-label">Question *</label>
+                    <input type="text" id="editFaqQuestion" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editFaqAnswer" class="form-label">Answer *</label>
+                    <textarea id="editFaqAnswer" class="form-control" rows="5" required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeEditFaqModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveEditFaqBtn">Update & Retrain AI</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Notice -->
+    <div class="modal-overlay" id="addNoticeModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>📢 Publish New Announcement</h3>
+                <button class="modal-close-btn" onclick="closeAddNoticeModal()">&times;</button>
+            </div>
+            <form action="{{ url_for('admin_create_announcement') }}" method="POST" class="modal-form">
+                <div class="form-group">
+                    <label for="noticePriority" class="form-label">Priority Level</label>
+                    <select name="priority" id="noticePriority" class="form-control">
+                        <option value="normal" selected>📌 Normal Notice</option>
+                        <option value="important">⭐ Important Notice</option>
+                        <option value="urgent">🚨 Urgent Alert</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="noticeTitle" class="form-label">Notice Title *</label>
+                    <input type="text" name="title" id="noticeTitle" class="form-control" placeholder="e.g. Schedule for Mid-Term Examination" required>
+                </div>
+                <div class="form-group">
+                    <label for="noticeContent" class="form-label">Detailed Content *</label>
+                    <textarea name="content" id="noticeContent" class="form-control" rows="5" placeholder="Write announcement details..." required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeAddNoticeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Publish Announcement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchAdminTab(tabId, btn) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-link').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // Reply Modal
+        function openReplyModal(id, studentName, subject, message, existingReply) {
+            document.getElementById('replyInquiryId').value = id;
+            document.getElementById('replyModalHeaderInfo').innerHTML = `<strong>${studentName}</strong>: ${subject}`;
+            document.getElementById('replyModalMessageText').textContent = message;
+            document.getElementById('replyResponseText').value = existingReply || '';
+            document.getElementById('replyModal').style.display = 'flex';
+        }
+
+        function closeReplyModal() {
+            document.getElementById('replyModal').style.display = 'none';
+        }
+
+        async function submitInquiryReply(e) {
+            e.preventDefault();
+            const id = document.getElementById('replyInquiryId').value;
+            const responseText = document.getElementById('replyResponseText').value;
+            const status = document.getElementById('replyStatusSelect').value;
+            const btn = document.getElementById('sendReplyBtn');
+
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            try {
+                const res = await fetch(`/api/admin/inquiries/${id}/reply`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ response: responseText, status: status })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Reply sent successfully!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to send reply'));
+                    btn.disabled = false;
+                    btn.textContent = 'Send Response';
+                }
+            } catch (err) {
+                alert('Network error while sending reply.');
+                btn.disabled = false;
+                btn.textContent = 'Send Response';
+            }
+        }
+
+        // FAQ Management Modals & Handlers
+        function openAddFaqModal() {
+            document.getElementById('addFaqModal').style.display = 'flex';
+        }
+        function closeAddFaqModal() {
+            document.getElementById('addFaqModal').style.display = 'none';
+        }
+
+        async function submitAddFaq(e) {
+            e.preventDefault();
+            const category = document.getElementById('newFaqCategory').value;
+            const question = document.getElementById('newFaqQuestion').value;
+            const answer = document.getElementById('newFaqAnswer').value;
+            const btn = document.getElementById('saveNewFaqBtn');
+
+            btn.disabled = true;
+            btn.textContent = 'Retraining AI Model...';
+
+            try {
+                const res = await fetch('/api/admin/faqs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ category, question, answer })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('FAQ added and AI model successfully retrained in real time!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to add FAQ'));
+                    btn.disabled = false;
+                    btn.textContent = 'Save & Retrain AI Model';
+                }
+            } catch (err) {
+                alert('Network error.');
+                btn.disabled = false;
+                btn.textContent = 'Save & Retrain AI Model';
+            }
+        }
+
+        function openEditFaqModal(id, category, question, answer) {
+            document.getElementById('editFaqId').value = id;
+            document.getElementById('editFaqCategory').value = category;
+            document.getElementById('editFaqQuestion').value = question;
+            document.getElementById('editFaqAnswer').value = answer;
+            document.getElementById('editFaqModal').style.display = 'flex';
+        }
+        function closeEditFaqModal() {
+            document.getElementById('editFaqModal').style.display = 'none';
+        }
+
+        async function submitEditFaq(e) {
+            e.preventDefault();
+            const id = document.getElementById('editFaqId').value;
+            const category = document.getElementById('editFaqCategory').value;
+            const question = document.getElementById('editFaqQuestion').value;
+            const answer = document.getElementById('editFaqAnswer').value;
+            const btn = document.getElementById('saveEditFaqBtn');
+
+            btn.disabled = true;
+            btn.textContent = 'Updating AI Model...';
+
+            try {
+                const res = await fetch(`/api/admin/faqs/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ category, question, answer })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('FAQ updated and AI model retrained!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to update FAQ'));
+                    btn.disabled = false;
+                    btn.textContent = 'Update & Retrain AI';
+                }
+            } catch (err) {
+                alert('Network error.');
+                btn.disabled = false;
+                btn.textContent = 'Update & Retrain AI';
+            }
+        }
+
+        async function deleteFaq(id) {
+            if (!confirm(`Are you sure you want to delete FAQ #${id}? This will remove it from the AI knowledge base.`)) {
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/admin/faqs/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await res.json();
+                if (data.success) {
+                    const row = document.getElementById(`faq-row-${id}`);
+                    if (row) row.remove();
+                    alert('FAQ deleted and model updated.');
+                    location.reload();
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to delete FAQ'));
+                }
+            } catch (err) {
+                alert('Network error.');
+            }
+        }
+
+        function filterFaqsTable() {
+            const input = document.getElementById('faqSearchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#faqsTable tbody tr');
+            let count = 0;
+
+            rows.forEach(r => {
+                const text = r.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    r.style.display = '';
+                    count++;
+                } else {
+                    r.style.display = 'none';
+                }
+            });
+
+            document.getElementById('visibleFaqCount').textContent = count;
+        }
+
+        // Notice Modal & delete
+        function openAddNoticeModal() {
+            document.getElementById('addNoticeModal').style.display = 'flex';
+        }
+        function closeAddNoticeModal() {
+            document.getElementById('addNoticeModal').style.display = 'none';
+        }
+
+        async function deleteNotice(id) {
+            if (!confirm('Are you sure you want to delete this notice?')) return;
+            try {
+                const res = await fetch(`/api/admin/announcements/${id}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    const el = document.getElementById(`notice-card-${id}`);
+                    if (el) el.remove();
+                    alert('Announcement deleted.');
+                }
+            } catch (err) {
+                alert('Network error.');
+            }
+        }
+    </script>
+</body>
+</html>
